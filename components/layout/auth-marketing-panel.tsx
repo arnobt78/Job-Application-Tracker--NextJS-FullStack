@@ -31,7 +31,7 @@ export function AuthMarketingPanel({
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary/90">
           {copy.eyebrow}
         </p>
-        <h1 className="mt-2 text-xl sm:text-2xl font-semibold">
+        <h1 className="mt-2 text-2xl font-semibold leading-tight sm:text-3xl">
           {copy.title} <span className="text-primary">{copy.highlight}</span>
         </h1>
         <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">

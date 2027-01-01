@@ -48,7 +48,8 @@ const nextConfig: NextConfig = {
         },
       ];
 
-    // Immutable static cache — production only (avoids Next dev warning)
+    // Production-only: immutable hashed assets + HSTS on HTTPS responses.
+    // HSTS is omitted in development so local http://localhost is never pinned.
     if (process.env.NODE_ENV === 'production') {
       routes.push({
         source: '/_next/static/(.*)',
@@ -56,6 +57,15 @@ const nextConfig: NextConfig = {
           {
             key: 'Cache-Control',
             value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      });
+      routes.push({
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains',
           },
         ],
       });

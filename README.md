@@ -2,10 +2,10 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.1-blue)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19.3-blue)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-6.19-2D3748)](https://www.prisma.io/)
-[![TanStack Query](https://img.shields.io/badge/TanStack_Query-5.90-FF4154)](https://tanstack.com/query)
+[![TanStack Query](https://img.shields.io/badge/TanStack_Query-5.109-FF4154)](https://tanstack.com/query)
 [![NextAuth](https://img.shields.io/badge/NextAuth-v5-purple)](https://authjs.dev/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791)](https://www.postgresql.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC)](https://tailwindcss.com/)
@@ -121,7 +121,7 @@ The app is built as a **learning-oriented full-stack reference**: server-rendere
 | ------------------- | ------- | ---------------------------------------------------------------- |
 | **Next.js**         | 16.x    | React framework — App Router, SSR, Server Actions, Turbopack dev |
 | **React**           | 19.x    | UI library with Server/Client Components                         |
-| **TypeScript**      | 5.8.x   | Static typing across the codebase                                |
+| **TypeScript**      | 5.9.x   | Static typing across the codebase                                |
 | **Tailwind CSS**    | 3.4.x   | Utility-first styling                                            |
 | **shadcn/ui**       | —       | Accessible Radix-based components (Button, Dialog, Select…)      |
 | **Lucide React**    | —       | Icon set                                                         |
@@ -295,7 +295,7 @@ Before you start, install:
 
 | Requirement            | Notes                                |
 | ---------------------- | ------------------------------------ |
-| **Node.js 24.x**       | Matches `engines` + `.nvmrc`         |
+| **Node.js 26.x**       | Matches `engines` + `.nvmrc`         |
 | **npm** (or pnpm/yarn) | Package manager                      |
 | **PostgreSQL**         | Local Docker, Neon, Supabase, or VPS |
 | **PostgreSQL client**  | psql, TablePlus, or pgAdmin          |

@@ -7,9 +7,18 @@
 | **Status** | `ACTIVE` — Infinity Loop **ON** · awaiting user items for BL-0016 |
 | **Checkpoint** | INT-0004 `c1-bl0016-intake-20261014` (Human-Decision, PENDING) |
 | **Auth** | NextAuth v5 · `proxy.ts` (Next.js 16) |
-| **Last Updated** | 2026-10-22 |
-| **Git HEAD** | `38c39f4` on `main` · pushed · even with `origin/main` |
-| **Verify** | EVAL-0031 (2026-10-15, Node 24) still the last full local gate. 2026-10-22 deploy: Vercel Production Ready on `38c39f4` · Coolify `jobify-ai-backend` + `jobify-arq-worker` rebuilt on the same commit · `jobify-redis` left running |
+| **Last Updated** | 2027-01-01 |
+| **Git HEAD** | uncommitted ISSUE-0015 + leftover UI/docs on `preview-branch` from `c8042da` · `main` still at `c8042da` · production app commit remains `38c39f4` until this cycle ships |
+| **Verify** | EVAL-0032 PASS WITH WARNINGS on Node 26.15.1: lint/typecheck PASS · vitest 107/107 · pytest 26/26 · build PASS · Playwright 33/33 · independent live A-Z PASS WITH WARNINGS. `npm audit --omit=dev`: 3 high remain (zod 3 + exceljs/unzipper). Security review: no exploitable issue introduced by the diff. |
+
+## Reconcile (2027-01-01)
+- HEAD is `c8042da` (`docs(agile-v): record the 38c39f4 production deploy and the next review gate`), one docs-only commit after recorded production `38c39f4`. Branch is `main`, tracking `origin/main`, even with remote.
+- Working tree is dirty with pre-existing governing-doc edits not from this session: `AGENTS.md`, `CLAUDE.md`, `docs/AGILE_V_PROTOCOL.md`. No application source changes.
+- Only local/remote branch is `main`. No designated persistent development branch exists. Implementation on `main` is blocked until a development branch is approved.
+- Open checkpoints unchanged: INT-0001 (Gate 1, PENDING) · INT-0004 (BL-0016 intake, PENDING).
+- This session's user message requested resume, reconcile, planning, and approval-before-code. It did not name a page, screenshot, or bug. ISSUE-0014 remains blocked on that Human-Decision.
+- `CLAUDE.md` Project Overview / Tech Stack fields are still blank; stack facts remain in `.agile-v/config.json` and source. `config.json` `git_baseline` was stale (`148a49f`) and is now aligned to this reconcile.
+- Halt: no new ISSUE, no implementation plan for a specific page, no code.
 
 ## Reconcile (2026-10-15)
 - HEAD `4e08fda` matches recorded work; working tree clean (earlier "parallel edits" notes below are historical — all committed)
@@ -48,7 +57,9 @@
 - **A-Z verification DONE** (EVAL-0031): `pyrightconfig.json` + `.pylintrc` (editor red lines; local venv `python-ai-service/.venv`, gitignored) · Gemini chain starts at `3.5-flash-lite` · Playwright `tests/e2e/routes.spec.ts` + rewritten auth/dashboard/discover/stats/profile specs (CRUD writes only `E2E-<timestamp>` rows and deletes them) · fixes: `components/ui/glass-filter-dropdown.tsx` + `components/FormComponents.tsx` (label → trigger), `hooks/useJobsMutation.ts` (`requireJob`), `utils/actions.ts` (parsed-only update/team-create + error logs), `utils/db.ts` (`connect_timeout`), `instrumentation-client.ts` (session lifecycle `page`), `components/discover/discover-job-card.tsx` (action row wraps)
 - **Deployed 2026-10-22 (Human-Action, done):** `main` pushed. Coolify: unused exited `redis-database-asc44…` removed; `jobify-redis` + `jobify-ai-backend` + `jobify-arq-worker` all kept. `GEMINI_API_KEY` + `HF_TOKEN` added on both apps (Literal + Runtime on). Both apps redeployed on `38c39f4` (API uvicorn :3000; worker `run_pipeline_task` connected to Redis 7.2.14). Vercel: `BLUEDOOR_WEBHOOK_SECRET` deleted; Production redeploy Ready. Required Vercel names were present (`UPSTASH_REDIS_URL`/`TOKEN` aliases are valid). LLM keys stay on Coolify only.
 - **Still open:** Hugging Face 402 until credits are added (chain still works via Groq → Gemini → OpenRouter). Confirm by eye only: `AI_SERVICE_URL=https://ai.arnobmahmud.com`, `NEXT_PUBLIC_APP_URL=https://jobify-tracker.vercel.app`. Anyone signed in before the 2026-10-15 DB reset must sign in again.
-- **Next exact action:** BL-0016 ISSUE-0014 — user walks each page (workflow, CRUD, loading shells, features, then UI polish). Analyze → scoped plan → **wait for approval** before any code. No new ISSUE until the user names the first page.
+- **ISSUE-0015 verified (uncommitted on `preview-branch`):** in-major upgrades (Next 16.5.3, React 19.3.1), Node 26.x pin, HSTS, scoped audit overrides, branded 404/error/auth headings. Hold breaking majors. Remaining audit: zod 3.25.76 (fix is Zod 4) and exceljs unzipper 0.10.14 (unzipper 0.12.5 broke Turbopack on missing `@aws-sdk/client-s3`).
+- **Human-Action:** Vercel Node 26.x · Firewall Bot Protection Challenge + AI Bots Deny + Bypass `/api/internal` `/api/cron` `/api/email/inbound` `/api/extension` · then redeploy.
+- **Next exact action:** `/commit-ready` ship of ISSUE-0015 on `preview-branch` → `main`. After merge, this cycle's user instruction is to delete tests, regeneratable folders, and `preview-branch`, leaving only `main`. ISSUE-0014 page review still waits for the user to name the first page.
 
 ## Recent (sync 2026-07-24)
 - Infinity Loop reactivated @ `148a49f` — full `.agile-v/` sync

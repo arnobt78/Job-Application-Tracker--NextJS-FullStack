@@ -26,12 +26,12 @@
 
 | Field | Value |
 |---|---|
-| Cycle | C1 · INT-0003 ACTIVE |
-| Git HEAD | `148a49f` (clean) |
-| Stage | 3 Synthesis (code complete; Gate 1 PENDING) |
+| Cycle | C1 · INT-0003 ACTIVE · INT-0004 PENDING |
+| Git HEAD | `c8042da` on `main` (dirty: AGENTS.md, CLAUDE.md, docs/AGILE_V_PROTOCOL.md) |
+| Stage | 3 Synthesis · BL-0016 ISSUE-0014 waiting for first page |
 | P1 / P2 / P3 | ✅ / ✅ VPS / ✅ |
-| Auth | NextAuth v5 |
-| Tests | **60/60** @ HEAD |
+| Auth | NextAuth v5 · `proxy.ts` |
+| Tests | last full gate EVAL-0031 · vitest 107/107 (not re-run 2027-01-01) |
 | Gate 1 | PENDING (`Approve Gate 1`) |
 | Gate 2 | NOT_RUN |
 

@@ -10,11 +10,11 @@
 ## Resume INT-0003 (active — every session)
 
 1. READ `.agile-v/STATE.md` + `CLAUDE.md` + `PLAYBOOK.md` + `BACKLOG.md`
-2. Git: `main` @ `38c39f4` (pushed; Vercel Production + Coolify AI apps on this commit)
-3. Verify: `npm run lint && npm run typecheck && npm run test && npm run build` (60 tests)
+2. Git: `preview-branch` from `c8042da` with uncommitted ISSUE-0015; `main` still `c8042da`. Vercel Production + Coolify AI apps remain on `38c39f4` until this cycle ships.
+3. Verify: last full local gate EVAL-0032 (lint/typecheck/vitest 107/pytest 26/Playwright 33/build). Re-run only when implementation changes invalidate that evidence.
 4. MAP tasks → REQ-XXXX · SCOPE-V · log TRACE + DECISION
-5. **Current focus:** await user instruction (Gate 1 / E2E / n8n / Hetzner / feature)
-6. **Done:** BL-0009 VPS · BL-0011…0014 · UI dialog/filter polish `148a49f`
+5. **Current focus:** BL-0016 ISSUE-0014 — wait for the user to name the first page. Gate 1 remains PENDING.
+6. **Done:** BL-0009 VPS · BL-0011…0016 ISSUE-0001…0013 · production deploy `38c39f4`
 
 ## Resume INT-0001 (Gate 1)
 

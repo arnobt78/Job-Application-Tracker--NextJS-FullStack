@@ -20,7 +20,7 @@
     "frontend": ["Next.js 16", "React 19", "Tailwind CSS", "shadcn/ui", "TanStack Query 5", "Sonner"],
     "backend": ["Next.js Server Actions", "Prisma 6", "PostgreSQL", "FastAPI + ARQ"],
     "auth": ["NextAuth v5"],
-    "integrations": ["Bluedoor API", "Resend"],
+    "integrations": ["Postgres postings catalog", "Resend"],
     "observability": ["Sentry (optional)", "PostHog (optional)"],
     "cache": ["unstable_cache", "Redis", "React Query", "SSE", "BroadcastChannel"],
     "deployment": ["Vercel (Next.js)", "Coolify VPS (redis + AI + ARQ ✅)"]
@@ -88,17 +88,17 @@
     "playbook": ".agile-v/PLAYBOOK.md"
   },
   "git_baseline": {
-    "head": "148a49f",
+    "head": "c8042da",
     "branch": "main",
-    "last_verified": "2026-07-24T10:16:00Z",
-    "working_tree": "clean"
+    "last_verified": "2027-01-01T13:24:00Z",
+    "working_tree": "dirty — AGENTS.md, CLAUDE.md, docs/AGILE_V_PROTOCOL.md"
   },
   "roadmap": {
     "phase_1": "COMPLETE — Bluedoor + discover + stats + notifications + timeline",
     "phase_2": "COMPLETE code + Coolify VPS (redis/AI/ARQ)",
     "phase_3": "COMPLETE — BL-0011",
     "ui_polish": "COMPLETE — UI-2026-06-30c @ 148a49f",
-    "next": "Gate 1 | E2E CI | n8n | optional Hetzner app migrate",
+    "next": "BL-0016 ISSUE-0014 page review | Gate 1 | E2E CI | n8n | optional Hetzner app migrate",
     "plan_doc": "docs/PROJECT_PLAN.md",
     "stack_doc": "docs/JOBIFY_TECH_STACK_ANALYSIS.md",
     "walkthrough_doc": "docs/PROJECT_WALKTHROUGH.md"

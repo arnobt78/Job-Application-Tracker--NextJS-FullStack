@@ -67,9 +67,9 @@ export default function SignUpForm() {
     <div className="w-full max-w-md">
       <GlassCard variant="sky">
         <div className="mb-4">
-          <h1 className="text-xl font-semibold text-foreground">
+          <h2 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
             {pendingVerification ? "Verify your email" : "Create your account!"}
-          </h1>
+          </h2>
           <p className="text-muted-foreground">
             {pendingVerification
               ? "Enter the code sent to your inbox to finish signing up."

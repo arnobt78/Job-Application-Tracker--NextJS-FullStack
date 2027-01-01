@@ -125,7 +125,9 @@ export default function SignInForm({
     <div className="w-full max-w-md">
       <GlassCard variant="sky">
         <div className="mb-4">
-          <h1 className="text-xl font-semibold">Welcome back!</h1>
+          <h2 className="text-2xl font-semibold leading-tight sm:text-3xl">
+            Welcome back!
+          </h2>
           <p className="text-muted-foreground">Sign in to your account to continue.</p>
         </div>
 

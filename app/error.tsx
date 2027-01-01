@@ -21,9 +21,9 @@ export default function Error({
     <div className="app-shell min-h-screen">
       <div className="app-shell-overlay" aria-hidden />
       <PageContainer className="flex min-h-screen flex-col items-center justify-center gap-4 sm:p-6 py-20 text-center">
-        <h2 className="text-xl font-semibold text-foreground/90">
+        <h1 className="text-2xl font-semibold leading-tight sm:text-3xl">
           Something went wrong
-        </h2>
+        </h1>
         <p className="max-w-md text-muted-foreground">
           An unexpected error occurred. You can try again or return to the
           dashboard.

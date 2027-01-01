@@ -656,7 +656,7 @@ Same goals as §2A, adapted for a **Vite CSR SPA** with serverless handlers unde
 
 - Sentry account (free tier)
 - Vite + React (or other SPA) on Vercel Functions
-- Node 20+ / 24.x recommended
+- Node 26.x recommended
 
 ### Step 1: Install
 
