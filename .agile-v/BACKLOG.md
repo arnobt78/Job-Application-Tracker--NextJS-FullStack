@@ -138,7 +138,8 @@
 | ISSUE-0011 | user (2026-10-14) | Replace third-party Bluedoor API (upstream gone) with our own Postgres postings catalog (`Company` / `JobPosting` / `JobPostingEvent`), read API `/api/postings*`, link + nightly resync, missing FKs; Bluedoor code/columns removed | REQ-0025, REQ-0026 | DONE (2026-10-15) |
 | ISSUE-0012 | user (2026-10-14) | Deterministic seed: 15 companies, 50 postings + events, demo account (test@user.com) with 25 jobs (12 linked) + profile; `db:reset`; shared DB wiped + reseeded with consent | REQ-0012 | DONE (2026-10-15) |
 | ISSUE-0013 | user (2026-10-14/15) | Free-tier LLM fallback chain per `docs/LLM_MODEL_SELECTION.md` + AI pipeline wiring fixes + single `.env.local` | REQ-0027 | DONE (EVAL-0030) — Coolify keys + redeploy done 2026-10-22; HF credits still 402 |
-| ISSUE-0014 | user (2026-10-22) | Page-by-page review after `38c39f4` deploy: workflow, CRUD, loading shells, each feature, then UI polish. One page at a time; plan approval before code | REQ-0012, REQ-0014 | NEXT — waiting for the user to name the first page |
+| ISSUE-0014 | user (2026-10-22) | Page-by-page review after `38c39f4` deploy: workflow, CRUD, loading shells, each feature, then UI polish. One page at a time; plan approval before code | REQ-0012, REQ-0014 | NEXT — 2027-01-01 resume: still waiting for the user to name the first page. Session request had no page/screenshot/bug. |
+| ISSUE-0015 | user (2027-01-01) | In-major dependency upgrade, remaining Vercel guardrails (HSTS), Node 26.x pin, audit close-out without breaking majors | REQ-0024, REQ-0021, REQ-0022, REQ-0012 | VERIFIED uncommitted on `preview-branch` (EVAL-0032 PASS WITH WARNINGS) — lint/typecheck/vitest 107/pytest 26/Playwright 33/build PASS; audit 3 high remain (zod 3, exceljs/unzipper) |
 
 ---
 

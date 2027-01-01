@@ -120,19 +120,19 @@ Allow: /
 Disallow: /api/
 ```
 
-### 1.5 Node.js 24.x (both stacks)
+### 1.5 Node.js 26.x (both stacks)
 
-Vercel retires Node 20 for new builds after Oct 1 (EOL). **Always pin:**
+Vercel default is Node 26.x LTS. Node 20 is EOL. **Always pin:**
 
 ```json
 {
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   }
 }
 ```
 
-Also add `.nvmrc` with `24`. Confirm Vercel Project Settings → Node.js Version is 24 (or rely on `engines`; package.json overrides dashboard when set).
+Also add `.nvmrc` with `26`. Confirm Vercel Project Settings → Node.js Version is 26 (or rely on `engines`; package.json overrides dashboard when set). If 26 fails a native build, fall back to the latest patched 24.x.
 
 ### 1.6 Next-only Day-1 extras
 
@@ -153,7 +153,7 @@ Also add `.nvmrc` with `24`. Confirm Vercel Project Settings → Node.js Version
 | `next/image` | Review transforms | N/A — skip |
 | Serverless API | `app/api` or `pages/api` | top-level `api/*.ts` |
 | Local API | `next dev` | **`vercel dev`** (plain `vite` does not serve `/api/*`) |
-| Node engines | `24.x` | `24.x` |
+| Node engines | `26.x` | `26.x` |
 
 ### Presets by project type
 
@@ -242,11 +242,11 @@ UI  →  GET /api/chat-providers  →  { name, displayName, icon, available } on
 
 ---
 
-## 8) Node 24 + Dependency Upgrade Playbook (0 vulnerabilities)
+## 8) Node 26 + Dependency Upgrade Playbook (0 vulnerabilities)
 
-Run on every attach when Node &lt; 24 or audit is dirty:
+Run on every attach when Node &lt; 26 or audit is dirty:
 
-1. Set `"engines": { "node": "24.x" }` + `.nvmrc` → `24`; `nvm install 24 && nvm use`.
+1. Set `"engines": { "node": "26.x" }` + `.nvmrc` → `26`; `nvm install 26 && nvm use`.
 2. Upgrade dependencies to **latest stable within compatible majors**. Do **not** blindly jump majors that break peers (examples often held: React 18 vs 19, Prisma 6 vs 7, Vite 7 vs 8, Recharts 2 vs 3, ESLint 9 vs 10) unless the project is ready for the migration guide.
 3. Clean install: remove `node_modules` + lockfile → `npm install`.
 4. `npm audit` / `npm audit --omit=dev` → drive to **0**. Prefer **scoped `overrides`** for transitive fixes; avoid `audit fix --force` major downgrades that break tools (e.g. global `ajv`/`minimatch` breaking ESLint).
@@ -329,7 +329,7 @@ Tag legend: `[Firewall]` `[Next]` `[Vite]` `[AI-proxy]` `[Deps]` `[Auth]` `[Logs
 - [ ] `[Firewall]` Bot Protection = **Challenge**
 - [ ] `[Firewall]` AI Bots = **Deny**
 - [ ] `[Firewall]` Attack Mode OFF unless under active attack
-- [ ] `[Both]` `engines.node` = `24.x` + `.nvmrc` = `24`
+- [ ] `[Both]` `engines.node` = `26.x` + `.nvmrc` = `26`
 - [ ] `[Both]` Security headers present
 - [ ] `[Next]` Headers in `next.config` + mirrored `vercel.json`
 - [ ] `[Vite]` Headers in `vercel.json`
@@ -342,7 +342,7 @@ Tag legend: `[Firewall]` `[Next]` `[Vite]` `[AI-proxy]` `[Deps]` `[Auth]` `[Logs
 - [ ] `[AI-proxy]` No private keys in `VITE_*` / `NEXT_PUBLIC_*`
 - [ ] `[AI-proxy]` LLM calls only via server `/api/chat` (or equivalent)
 - [ ] `[AI-proxy]` Zod + rate limit on chat / expensive writes
-- [ ] `[Deps]` `npm audit` = 0; lint + build pass on Node 24
+- [ ] `[Deps]` `npm audit` = 0; lint + build pass on Node 26
 - [ ] `[Auth]` Skip if anonymous; else HttpOnly Secure cookies + KDF passwords + clear on logout/delete/expiry
 - [ ] `[Logs]` No debug `console.log` left in shipped app code
 - [ ] `[Both]` Expensive routes fetch only required data; payloads minimized
@@ -409,7 +409,7 @@ Optional `allowScripts` whitelist, `.npmrc` with `fund=false`, quiet Browserslis
 | Item | Status |
 |------|--------|
 | Stack | React 18 + Vite 7 CSR + Vercel `api/*` + Prisma 6 |
-| Node | `engines.node` = `24.x`, `.nvmrc` = `24` |
+| Node | `engines.node` = `26.x`, `.nvmrc` = `26` |
 | AI proxy | `POST /api/chat`, `GET /api/chat-providers`, `shared/ai/*` — **no browser AI keys** |
 | Analytics | Zod + soft IP rate limits + Prisma singleton; Insights remain public for demo |
 | Guardrails code | `vercel.json` security + `/assets` immutable; `public/robots.txt` |

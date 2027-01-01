@@ -4,10 +4,22 @@
 |---|---|
 | Cycle | C1 |
 | Stage | 3 Synthesis — P1+P2+P3 ✅ · BL-0009…0015 ✅ · Gate 1 PENDING |
-| Status | `ACTIVE` — EVAL-0031 PASS · `38c39f4` deployed 2026-10-22 (Vercel Production + Coolify AI). Next gate: ISSUE-0014 page review, no code until approval |
-| Last Updated | 2026-10-22 |
+| Status | `ACTIVE` — EVAL-0032 PASS WITH WARNINGS · ISSUE-0015 verified on `preview-branch`. Next: commit/PR/squash-merge. ISSUE-0014 still waits for a named page |
+| Last Updated | 2027-01-01 |
 | Red Team | EVAL-0016…0019 PASS · EVAL-0020 governance sync |
 | EvalGate (Gate 2) | NOT_RUN |
+
+## EVAL-0032 (BL-0016 ISSUE-0015 — Node 26 / in-major deps / HSTS + leftover UI — 2027-01-01)
+
+| Check | Command | Result | Notes |
+|---|---|---|---|
+| Gates | `npm run lint` · `npm run typecheck` · `npm run test` · `npm run build` (Node 26.15.1) | PASS | lint/typecheck clean · vitest 107/107 · production build BUILD_ID `hpviHSVsi4F-l0OWybgrX` |
+| Python | `python-ai-service/.venv/bin/python -m pytest` | PASS | 26/26 |
+| Audit | `npm audit --omit=dev` | WARN | 3 high remain: zod 3.25.76 and exceljs/unzipper 0.10.14; held majors |
+| E2E | `npx playwright test` vs `next start` | PASS | 33/33 · branded 404 + sign-in heading scale · own `E2E-<timestamp>` CRUD only |
+| Independent | live Shell A-Z on Node 26.15.1 | PASS WITH WARNINGS | HSTS, unauth 307/401, AI `/health` 200 and pipeline 401, leftover job `Magnam praesentium a` present |
+| Browser A-Z | public/auth/dashboard/discover/stats/timeline/team/profile/404 | PASS | CRUD create/edit/delete of own E2E row; stats refreshed; no leftover E2E rows |
+| Security | security-review uncommitted diff vs `main` | PASS | no exploitable issue introduced; inbound email fail-open is pre-existing and unconfigured |
 
 ## EVAL-0031 (BL-0016 ISSUE-0011/0012 — own postings catalog + full A-Z verification — 2026-10-15)
 
